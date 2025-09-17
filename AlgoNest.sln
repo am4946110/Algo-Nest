@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlgoNest", "AlgoNest\AlgoNest.csproj", "{9C0F5FE6-0ABC-40B8-BCA7-C3F9F9E017CB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9C0F5FE6-0ABC-40B8-BCA7-C3F9F9E017CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C0F5FE6-0ABC-40B8-BCA7-C3F9F9E017CB}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C0F5FE6-0ABC-40B8-BCA7-C3F9F9E017CB}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7483D8EC-AC34-4254-82F5-A422C278E5B1}
+	EndGlobalSection
+EndGlobal

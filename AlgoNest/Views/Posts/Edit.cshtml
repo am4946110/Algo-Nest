@@ -1,0 +1,172 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.Post
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var textDirection = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEnglish = !isRtl;
+    ViewData["Title"] = isEnglish ? "Edit Post" : "تعديل المنشور";
+}
+
+<!–– Style Section ––>
+<style>
+    .text-danger {
+        color: red;
+        font-size: 0.9rem;
+    }
+    .form-container {
+        padding: 2rem;
+        border: 1px solid #ddd;
+        border-radius: 0.5rem;
+        background-color: #f8f9fa;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    .cover-preview img {
+        max-width: 100%;
+        height: auto;
+        margin-top: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ddd;
+    }
+</style>
+
+<div class="container" dir="@textDirection" lang="@lang">
+    <h1 class="my-3 text-center">@(isEnglish ? "Edit Post" : "تعديل المنشور")</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form asp-action="Edit" enctype="multipart/form-data"  >
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input asp-for="PostId" type="hidden" />
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.Title) : "عنوان المقال")
+                    </label>
+                    <input asp-for="Title" class="form-control" placeholder="أدخل عنوان المقال هنا" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="TitleEn" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.TitleEn) : "عنوان المقال بالإنجليزية")
+                    </label>
+                    <input asp-for="TitleEn" class="form-control" placeholder="Enter the article title in English" />
+                    <span asp-validation-for="TitleEn" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Content" class="form-label fw-bold">
+                        @(isEnglish? Html.DisplayNameFor(m => m.Content) : "محتوى المقال")
+                    </label>
+                    <div id="editor">
+                        <textarea asp-for="Content" class="form-control editor"></textarea>
+                    </div>
+                    <span asp-validation-for="Content" class="text-danger" id="ContentValidation"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="ContentEn" class="form-label fw-bold">
+                        @(isEnglish? Html.DisplayNameFor(m => m.ContentEn) : "محتوى المقال بالإنجليزية")
+                    </label>
+                    <div id="editor2">
+                        <textarea asp-for="ContentEn" class="form-control editor"></textarea>
+                    </div>
+                    <span asp-validation-for="ContentEn" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="FormFile" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.CoverImage) : "صورة الغلاف")
+                    </label>
+                    <input asp-for="FormFile" type="file" class="form-control" accept="image/*" />
+                    <span asp-validation-for="FormFile" class="text-danger"></span>
+                </div>
+                @if (Model.CoverImage?.Length > 0)
+                {
+                    var base64 = Convert.ToBase64String(Model.CoverImage);
+                    var dataUrl = $"data:image;base64,{base64}";
+                    <div class="cover-preview mb-3">
+                        <label class="fw-bold">@(isEnglish ? "Current Cover:" : "صورة الغلاف الحالية:")</label>
+                        <img src="@dataUrl" alt="Cover preview" />
+                    </div>
+                }
+                <div class="form-group mb-3">
+                    <label asp-for="AuthorId" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.Author) : "المؤلف")
+                    </label>
+                    <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.AuthorId"></select>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="PublishedAt" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.PublishedAt) : "تاريخ النشر")
+                    </label>
+                    <input asp-for="PublishedAt" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="PublishedAt" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="CategoryId" class="form-label fw-bold">
+                        @(isEnglish ? Html.DisplayNameFor(m => m.Category) : "الفئة")
+                    </label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <input type="submit" value="@(isEnglish ? "Save" : "حفظ")" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">
+                        @(isEnglish ? "Back to List" : "رجوع إلى القائمة")
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        // دالة للتحقق من أن المحتوى غير فارغ
+        function validateContent() {
+            const content = editor1?.getData().trim();
+            const errorSpan = document.getElementById("ContentValidation");
+            if (!content) {
+                errorSpan.textContent = "Content is required.";
+                return false;
+            }
+            errorSpan.textContent = "";
+            return true;
+        }
+
+        let editor1, editor2;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // تهيئة المحرر الأول (المحتوى بالعربية)
+            ClassicEditor
+                .create(document.querySelector('#Content'))
+                .then(editor => {
+                    editor1 = editor;
+                    document.querySelector('textarea[name="Content"]').style.visibility = 'visible';
+                })
+                .catch(error => console.error(error));
+
+            // تهيئة المحرر الثاني (المحتوى بالإنجليزية)
+            ClassicEditor
+                .create(document.querySelector('#ContentEn'))
+                .then(editor => {
+                    editor2 = editor;
+                    document.querySelector('textarea[name="ContentEn"]').style.visibility = 'visible';
+                })
+                .catch(error => console.error(error));
+
+            // تحديث القيم عند إرسال النموذج
+            document.querySelector('form').addEventListener('submit', function (e) {
+                if (!validateContent()) {
+                    e.preventDefault(); // إلغاء الإرسال إذا المحتوى فارغ
+                    return;
+                }
+                document.querySelector('#Content').value = editor1.getData();
+                document.querySelector('#ContentEn').value = editor2.getData();
+            });
+        });
+    </script>
+
+
+}

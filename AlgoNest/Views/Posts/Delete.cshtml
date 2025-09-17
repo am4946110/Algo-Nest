@@ -1,0 +1,77 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.Post
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    ViewData["Title"] = isEn ? "Delete" : "حذف";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Delete" : "حذف")</h1>
+<h1 class="m-3 text-center">@( isEn ? "Post" : "المنشور")</h1>
+
+<h3>@( isEn ? "Are you sure you want to delete this?" : "هل أنت متأكد أنك تريد حذف هذا؟")</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Title) : "العنوان")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.TitleEn) : "العنوان بالغة الانجليزيه")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TitleEn)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Content) : "المحتوى")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Content)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.ContentEn) : "المحتوى بالغه الانجليزيه")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ContentEn)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.CoverImage) : "صورة المقاله")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CoverImage)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Author) : "مؤلف")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Author.Username)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.PublishedAt) : "تاريخ كتابة المقاله")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PublishedAt)
+        </dd>
+        <dt class="col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Category) : "فئة")
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Category.CategoryId)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="PostId" />
+        <input type="submit" value="@(isEn ? "Delete" : "حذف")" class="btn btn-danger" /> |
+        <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+    </form>
+</div>

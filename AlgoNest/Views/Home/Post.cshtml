@@ -1,0 +1,246 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model PostDetailsViewModel
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    var postUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/Home/Post/{Model.PostProtectedId}";
+    var postTitle = isEn ? Model.Post.TitleEn : Model.Post.Title;
+
+    var shareLinks = new[]
+    {
+        new { Url = $"https://www.facebook.com/sharer/sharer.php?u={postUrl}", Icon = "fa-facebook-f", Text = "Facebook", Btn = "primary" },
+        new { Url = $"https://www.linkedin.com/sharing/share-offsite/?url={postUrl}", Icon = "fa-linkedin-in", Text = "LinkedIn", Btn = "secondary" },
+        new { Url = $"https://api.whatsapp.com/send?text={postTitle} - {postUrl}", Icon = "fa-whatsapp", Text = "WhatsApp", Btn = "success" }
+    };
+
+    ViewData["Title"] = postTitle;
+}
+
+<div id="PO" class="container py-5">
+    <div class="card shadow-lg mb-5">
+
+        @* صورة الغلاف *@
+        @if (Model.Post.CoverImage != null)
+        {
+            <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.Post.CoverImage)"
+                 class="card-img-top rounded-top"
+                 alt="@Model.Post.Title"
+                 style="object-fit: cover; max-height: 350px;" />
+        }
+
+        <div class="card-body">
+            <h1 class="card-title text-primary fw-bold">
+                @(isEn? Model.Post.TitleEn : Model.Post.Title)
+            </h1>
+            <br />
+
+            @* تفاصيل الكاتب والتاريخ + التفاعلات *@
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        <small>@Model.Post.PublishedAt.ToString("yyyy/MM/dd  |  hh:mm tt")</small>
+                        <span class="mx-3">|</span>
+                        <i class="bi bi-person-fill me-2"></i>
+                        <small class="fw-semibold">
+                            @(isEn ? "Author:" : "الكاتب:") @Model.Post.Author?.Username
+                        </small>
+                    </div>
+
+                    <div class="col-md-2 d-flex gap-2">
+                        <form asp-action="AddReaction" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="postId" value="@Model.Post.PostId" />
+                            <input type="hidden" name="UserId" value="@Model.Post.Author.UserId" />
+                            <input type="hidden" name="Type" value="liked" />
+                            <button type="submit" id="liked" class="btn btn-success">👍</button>
+                        </form>
+
+                        <form asp-action="AddReaction" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="postId" value="@Model.Post.PostId" />
+                            <input type="hidden" name="UserId" value="@Model.Post.Author.UserId" />
+                            <input type="hidden" name="Type" value="I didn't like it" />
+                            <button type="submit" id="dislike" class="btn btn-danger">👎</button>
+                        </form>
+                    </div>
+
+                    <div class="col-md-4 d-flex flex-wrap gap-2 mt-3 mt-md-0">
+                        @foreach (var link in shareLinks)
+                        {
+                            <a href="@link.Url" target="_blank" class="btn btn-@link.Btn btn-sm">
+                                <i class="fa-brands @link.Icon"></i> @link.Text
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                @if (TempData["ReactionMessage"] != null)
+                {
+                    <div class="alert alert-info mt-3">
+                        @TempData["ReactionMessage"]
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    @(isEn ? "You must log in first to interact with the post." : "يجب عليك تسجيل الدخول أولاً للتفاعل مع المقال.")
+                    <a asp-action="Login" asp-controller="Accounts">
+                        @(isEn ? "Log in" : "تسجيل الدخول")
+                    </a>
+                </div>
+            }
+
+            <br />
+
+            @* المحتوى *@
+            <div class="bg-light rounded p-4 mb-4 shadow-sm" dir="@dir" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                <div class="fs-5 lh-lg text-dark" style="line-height: 2; word-spacing: 1px;">
+                    @Html.Raw(isEn ? Model.Post.ContentEn : Model.Post.Content)
+                </div>
+            </div>
+
+            @* التعليقات *@
+            <div class="card shadow-sm mb-5">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-pencil-square me-2 text-primary"></i>
+                        @(isEn ? "Add your comment" : "أضف تعليقك")
+                    </h5>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <form asp-action="AddComment" method="post" class="comment-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="postId" value="@Model.Post.PostId" />
+                            <input type="hidden" name="UserId" value="@Model.Post.Author.UserId" />
+
+                            <div class="mb-3">
+                                <textarea name="content" class="form-control" rows="4"
+                                      placeholder="@(isEn ? "Write your comment here..." : "...اكتب تعليقك هنا")"
+                                      required></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-send-fill me-1"></i>
+                                    @(isEn ? "Comment" : "التعليق")
+                                </button>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            @(isEn ? "You must log in first to post a comment." : "يجب عليك تسجيل الدخول أولاً لنشر تعليق.")
+                            <a asp-action="Login" asp-controller="Accounts">
+                                @(isEn ? "Log in" : "تسجيل الدخول")
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @* التصنيفات *@
+            @if (Model.Categories.Any())
+            {
+                <div class="mb-2">
+                    <i class="bi bi-folder-fill me-2 text-warning"></i>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <span class="badge bg-warning text-dark me-1">@category.Name</span>
+                    }
+                </div>
+            }
+
+            @* الوسوم *@
+            @if (Model.Tags.Any())
+            {
+                <div class="mb-2">
+                    <i class="bi bi-tags-fill me-2 text-secondary"></i>
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <span class="badge bg-secondary me-1">#@tag.Name</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    @* التفاعلات *@
+    @if (Model.Reactions.Any())
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-hand-thumbs-up-fill text-success me-2"></i> @(isEn ? "Reactions" : "التفاعلات")
+                </h5>
+                @{
+                    var groupedReactions = Model.Reactions
+                    .GroupBy(r => r.Type)
+                    .Select(g => new { Type = g.Key, Count = g.Count() })
+                    .ToList();
+                }
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    @foreach (var reaction in groupedReactions)
+                    {
+                        <span class="badge bg-light border text-dark px-3 py-2">
+                            <i class="bi bi-emoji-smile-fill text-warning me-1"></i>
+                            @reaction.Type: <strong>@reaction.Count</strong>
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @* عرض التعليقات *@
+    @if (Model.Comments.Any())
+    {
+        <div class="card shadow-sm mb-4 comments-section">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-chat-dots-fill text-info me-2"></i>
+                    @(isEn ? "Comments" : "التعليقات") (@Model.Comments.Count)
+                </h5>
+
+                <ul class="list-group list-group-flush mt-3">
+                    @foreach (var comment in Model.Comments)
+                    {
+                        <li class="list-group-item">
+                            <p class="mb-1">@comment.Content</p>
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>
+                                @comment.CreatedAt.ToString("yyyy/MM/dd hh:mm tt")
+                            </small>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        const postUrl = encodeURIComponent('@postUrl');
+        const fbToken = "YOUR_FACEBOOK_APP_TOKEN";
+
+        fetch(`https://graph.facebook.com/?id=${postUrl}&fields=engagement&access_token=${fbToken}`)
+            .then(r => r.json())
+            .then(data => {
+                if (document.getElementById("fb-count")) {
+                    document.getElementById("fb-count").innerText = data.engagement?.share_count ?? 0;
+                }
+            });
+    </script>
+}

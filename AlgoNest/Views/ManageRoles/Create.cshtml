@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model ViewModels.RoleModel
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Create New" : "اضافه";
+   
+}
+
+<h1 class="text-center">@(isEn ? "Role Model" : "قدوة")</h1>
+<br />
+<h4 class="text-center text-bg-primary">@(isEn ? "Create New" : "اضافه")</h4>
+<br />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label">
+                    @(isEn? Html.DisplayNameFor(model => model.Name) : "الاسم")
+                </label>
+                <select asp-for="Name" id="RoleModelSelect" class="form-control">
+                    <option value="">-- Select Role Model  --</option>
+                </select>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="@(isEn ? "Create New" : "اضافه")" class="btn btn-outline-primary" /> |
+                <a class="btn btn-outline-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+   
+}

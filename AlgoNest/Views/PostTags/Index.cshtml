@@ -1,0 +1,55 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model IEnumerable<AlgoNest.Models.PostTag>
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    ViewData["Title"] = isEn ? "Post Tag" : "علامة المنشور";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Post Tag" : "علامة المنشور")</h1>
+
+<p class="btn-group btn-group-sm">
+    <a class="btn btn-primary" asp-action="Create">@(isEn ? "Create New" : "اضافه")</a>
+</p>
+<table class="table table-hover text-center">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Post) : "المنشور")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Tag) : "علامة")
+            </th>
+            <th>@(isEn ? "Edit" : "تعديل")</th>
+            <th>@(isEn ? "Details" : "التفاصيل")</th>
+            <th>@(isEn ? "Delete" : "حذف")</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Post.PostId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tag.TagId)
+            </td>
+            <td>
+                <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">@(isEn ? "Edit" : "تعديل")</a>
+            </td>
+            <td>
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@item.Id">@(isEn ? "Details" : "التفاصيل")</a>
+            </td>
+            <td>
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">@(isEn ? "Delete" : "حذف")</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Localization
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+}
+@{
+
+    ViewData["Title"] = isEn ? "Access Denided" : "تم رفض الوصول";
+}
+<h1 class="text-center">@(isEn ? "Access Denided" : "تم رفض الوصول")</h1>
+<br />
+<p class="text-center text-bg-danger">
+    @(isEn ? "you are not Allowed to Visit this page" : "لا يسمح لك بزيارة هذه الصفحة")
+</p>
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">@(isEn ? "Back to Main Page" : "العودة إلى الصفحة الرئيسية")</a>   |
+<a asp-controller="Accounts" asp-action="Logout" class="btn btn-outline-warning">@(isEn ? "Log out" : "تسجيل خروج")</a>

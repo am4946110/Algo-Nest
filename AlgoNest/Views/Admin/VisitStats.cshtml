@@ -1,0 +1,236 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model VisitStatisticsViewModel
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    ViewData["Title"] = isEn ? "Visitor Statistics" : "إحصائيات الزوار";
+    var currentRange = ViewData["Range"]?.ToString()?.ToLower();
+}
+
+<h1 class="mb-4 text-primary">📊 @(isEn ? "Visitor Statistics" : "إحصائيات الزوار")</h1>
+
+<!-- ملخص الزيارات -->
+<div class="stats-box mb-4 p-4 bg-light rounded shadow-sm text-center">
+    <h2 class="h1">📈 @(isEn ? "Visits Summary" : "ملخص الزيارات")</h2>
+    <div id="clock" class="fw-bold fs-5 text-primary"></div>
+
+    <p class="mt-3">
+        <strong>@(isEn ? "Total visits" : "إجمالي الزيارات"):</strong>
+        <span class="h2">@Model.TotalVisits</span>
+    </p>
+    <p>
+        <strong>@(isEn ? "Today's visits" : "زيارات اليوم"):</strong>
+        <span class="h2">@Model.TodayVisits</span>
+    </p>
+</div>
+<!-- مكتبة Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="stats-box p-4 bg-white rounded shadow-sm">
+    <span class="h1" id="Count"></span>
+
+    <form method="get" class="mb-4">
+        <label for="range" class="form-label">@(isEn ? "Select duration" : "حدد المدة"):</label>
+        <select name="range" id="range" class="form-select w-auto d-inline-block" onchange="this.form.submit()">
+            <!option value="today" selected="@(currentRange == "today")">@(isEn ? "Today" : "اليوم")</!option>
+            <!option value="week" selected="@(currentRange == "week")">@(isEn ? "Week" : "أسبوع")</!option>
+            <!option value="month" selected="@(currentRange == "month")">@(isEn ? "Month" : "شهر")</!option>
+            <!option value="years" selected="@(currentRange == "years")">@(isEn ? "Year" : "سنة")</!option>
+        </select>
+
+    </form>
+    <canvas id="countryChart" width="400" height="300"></canvas>
+
+  
+    <table class="table table-bordered mt-3 text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>@(isEn ? "Flag"  : "علم")</th>
+                <th>@(isEn ? "Country" : "الدوله")</th>
+                <th>@(isEn ? "Visits" : "الزيارة")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var country in Model.TopCountries)
+            {
+                var code = string.IsNullOrEmpty(country.Code) ? "xx" : country.Code.ToLower();
+                <tr>
+                    <td class="Unknownimg">
+                        <img class="flag-img"
+                             data-country="@country.Country"
+                             src="@($"https://flagcdn.com/24x18/{code}.png")"
+                             alt="@country.Country"
+                             title="@country.Country" />
+                    </td>
+                    <td class="Unknown">@country.Country</td>
+                    <td id="TOTAL">@country.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* العنوان الرئيسي */
+    h1 {
+        font-weight: 700;
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 1.5rem;
+    }
+
+    /* صندوق الإحصائيات */
+    .stats-box {
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .stats-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        /* العناوين الداخلية */
+        .stats-box h2 {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* النصوص المهمة */
+        .stats-box strong {
+            color: #444;
+            font-size: 1.1rem;
+        }
+
+        /* رقم الإحصائية */
+        .stats-box span.h2 {
+            display: block;
+            font-size: 2rem;
+            color: #17a2b8;
+            font-weight: bold;
+        }
+
+    /* الساعة */
+    #clock {
+        font-size: 1.2rem;
+        margin-top: 0.5rem;
+    }
+
+    /* اختيار المدة الزمنية */
+    form select {
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 0.95rem;
+        border: 1px solid #ccc;
+        transition: border-color 0.2s ease;
+    }
+
+        form select:hover {
+            border-color: #007bff;
+        }
+
+    /* الجدول */
+    .table {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        .table thead {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f7ff;
+            cursor: pointer;
+        }
+
+        /* صور الأعلام */
+        .table img {
+            border-radius: 3px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.15);
+        }
+
+    /* الرسم البياني */
+    #countryChart {
+        margin-top: 15px;
+    }
+
+
+</style>
+
+<script>
+    // بيانات الرسم البياني
+    const countryLabels = @Html.Raw(Json.Serialize(Model.TopCountries.Select(c => c.Country)));
+    const countryData = @Html.Raw(Json.Serialize(Model.TopCountries.Select(c => c.Count)));
+
+    // إنشاء الرسم البياني
+    new Chart(document.getElementById('countryChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: countryLabels,
+            datasets: [{
+                label: 'Number of visits',
+                data: countryData,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                title: {
+                    display: true,
+                    text: 'Distribution of visits by country'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+     function calculateTotal() {
+        let total = 0;
+        // جلب جميع الأعمدة التي لها id = TOTAL
+        document.querySelectorAll('td#TOTAL').forEach(cell => {
+            const value = parseInt(cell.textContent.trim()) || 0;
+            total += value;
+        });
+        // عرض الإجمالي في العنصر #Count
+        document.getElementById('Count').textContent = total;
+    }
+
+    // تشغيل الحساب عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', calculateTotal);
+</script>
+<script>
+           document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".Unknownimg img").forEach(img => {
+            img.onerror = function () {
+                this.src = "/img/A.jpg";                     // صورة بديلة
+                this.width = 24;                             // نفس عرض العلم
+                this.height = 18;                            // نفس ارتفاع العلم
+                this.className = "flag-img";                 // الكلاس
+                this.title = (this.dataset.country || "Unknown") + " (No Flag)";
+
+                // ✅ تعديل محتوى العمود اللي جنبه (td.Unknown)
+                const tdCountry = this.closest("tr").querySelector(".Unknown");
+                if (tdCountry) {
+                    tdCountry.textContent = "Algo Nest";
+                }
+            };
+        });
+    });
+
+</script>

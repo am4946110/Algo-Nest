@@ -1,0 +1,78 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model IEnumerable<AlgoNest.Models.ContactMessage>
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Contact Message" : "رسالة الاتصال";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Contact Message" : "رسالة الاتصال")</h1>
+
+<p class="btn-group btn-group-sm">
+    <a class="btn btn-primary" asp-action="Create">@(isEn ? "Create New" : "اضافه")</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Name) : "الاسم")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Email) : "البريد الاكترونى")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Subject) : "موضوع")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Message) : "الرساله")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.SentAt) : "تم الإرسال في")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.IsRead) : "تمت القراءة")
+            </th>
+            <th>@(isEn ? "Edit" : "تعديل")</th>
+            <th>@(isEn ? "Details" : "التفاصيل")</th>
+            <th>@(isEn ? "Delete" : "حذف")</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Subject)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Message)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsRead)
+            </td>
+            <td>
+                <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">@(isEn ? "Edit" : "تعديل")</a>
+            </td>
+            <td>
+                <a asp-action="Details" class="btn  btn-info" asp-route-id="@item.Id">@(isEn ? "Details" : "التفاصيل")</a>
+            </td>
+            <td>
+                <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.Id">@(isEn ? "Delete" : "حذف")</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

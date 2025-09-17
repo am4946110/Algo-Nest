@@ -1,0 +1,54 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model ViewModels.LoginModel
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    var Title = isEn ? "Login" : " تسجيل الدخول";
+    var Password = isEn ? "Password ":"كلمة المرور";
+    var E_mail = isEn ? "E_mail" : "البريد الاكترونى";
+    var LoginHere = isEn ? "Login Here":"تسجيل الدخول هنا";
+    var RememberMe = isEn ?  @Html.DisplayNameFor(model => model.RememberMe):"تذكرني";
+    ViewData["Title"] = Title;
+}
+
+<h1  class="text-center">@Title</h1>
+
+<h4 data-translate="LoginHere" class="text-center">@LoginHere</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Email"  class="control-label">@E_mail</label>
+                <input asp-for="Email"  class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Password" class="control-label">@Password</label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3 form-check">
+                <label class="form-check-label"> 
+                    <input class="form-check-input" value="" asp-for="RememberMe" /> @RememberMe
+                </label>
+            </div>
+            <br />
+            <div class="form-group mb-3">
+                <input type="submit"  value="@Title" class="btn btn-outline-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

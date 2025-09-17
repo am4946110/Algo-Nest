@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model string
+@{
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewBag.Title = "Update Key";
+}
+<h2>@(isEn ? "Update Key" : "مفتاح التحديث")</h2>
+<p>@(isEn ? "Current Key" : "المفتاح الحالي"): @ViewBag.CurrentKey</p>
+<form asp-action="Update" method="post">
+    <div class="form-group">
+        <label for="newKey">@(isEn ? "New Key" : "مفتاح جديد")</label>
+        <input type="text" class="form-control" id="newKey" name="newKey" />
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
