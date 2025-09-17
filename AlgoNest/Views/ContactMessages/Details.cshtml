@@ -1,0 +1,62 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.ContactMessage
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Details" : "التفاصيل";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Details" : "التفاصيل")</h1>
+
+<h1 class="m-3 text-center">@(isEn ? "ContactMessage" : "رسالة الاتصال")</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Name) : "الاسم")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Email) : "البريد الاكترونى")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Subject) : "موضوع")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Subject)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Message) : "الرساله")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Message)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.SentAt) : "تم الإرسال في")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SentAt)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.IsRead) : "تمت القراءة")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IsRead)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" class="btn btn-secondary" asp-route-id="@ViewData["EncryptedId"]">@(isEn ? "Edit" : "تعديل")</a> |
+    <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+</div>

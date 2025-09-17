@@ -1,0 +1,8 @@
+﻿# السماح الكامل لجميع محركات البحث بالزحف إلى الموقع
+User-agent: *
+Disallow:
+
+# روابط خرائط الموقع (Sitemaps)
+Sitemap: https://algonest.runasp.net/sitemap.xml
+Sitemap: https://algonest.runasp.net/sitemap-products.xml
+Sitemap: https://algonest.runasp.net/sitemap-categories.xml

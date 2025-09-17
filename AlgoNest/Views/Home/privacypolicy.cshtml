@@ -1,0 +1,90 @@
+﻿@using Microsoft.AspNetCore.Localization
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "privacy policy" : "سياسة الخصوصية";
+}
+
+<h1 class="text-center p-1">@(isEn ? "privacy policy" : "سياسة الخصوصية")</h1>
+
+
+<p class="p-1">@(isEn ? 
+	"We respect the privacy of our website visitors and work hard to protect their personal information. Below is information about how we collect and use visitor information."
+	: 
+    "نحن نحترم خصوصية زوار موقعنا ونعمل جاهدين على حماية معلوماتهم الشخصية. فيما يلي معلومات حول كيفية جمعنا واستخدامنا للمعلومات الخاصة بالزوار"):
+</p>																																				  
+<p class="h3 text-center p-1">
+	@(isEn ?
+	"Collection of personal information"
+	:
+    "جمع المعلومات الشخصية")
+</p>
+<p class="p-1 h4">
+	@(isEn ?
+	"Users can visit our website without disclosing any personal information, but in some cases, we may need to collect visitor information to improve our services or provide a specific service. Personal information is collected with visitors' consent from time to time and may include the following information:"
+	:
+	"يمكن للمستخدمين زيارة موقعنا بدون الكشف أي معلومات شخصية، ولكن في بعض الحالات، قد نحتاج إلى جمع معلومات الزوار لتحسين خدماتنا أو تقديم خدمة معينة. يتم جمع المعلومات الشخصية بموافقة الزائرين عاجلاً أم آجلاً، ويمكن أن تشمل المعلومات التالية:")   
+</p>
+<ul class="p-1">
+	<li class="p-1">@(isEn ? "Full Name" : "الاسم الكامل")</li>
+	<li class="p-1">@(isEn ? "Email Address" : "عنوان البريد الإلكتروني")</li>
+	<li class="p-1">@(isEn ? "Phone Number" : "رقم الهاتف")</li>
+	<li class="p-1">@(isEn ? "Address" : "العنوان")</li>
+	<li class="p-1">@(isEn ? "Other information required to improve our services" : "المعلومات الأخرى المطلوبة لتحسين خدماتنا").</li>
+</ul>
+<p class="p-1 text-center h3">@(isEn ? "Use of personal information" : "استخدام المعلومات الشخصية")</p>
+<p class="p-1 h4">@(isEn ? "We use personal information collected from visitors for the following purposes:" : "نحن نستخدم المعلومات الشخصية التي جمعها من الزوار للأغراض التالية:")</p>
+<ul class="p-1">
+	<li class="p-1">@(isEn ? "Improve our services and the user experience of the website" : "تحسين خدماتنا وتجربة المستخدم للموقع")</li>
+	<li class="p-1">@(isEn ? "Communicate with visitors to provide them with the required information." : "التواصل مع الزوار لتزويدهم بالمعلومات المطلوبة")</li>
+	<li class="p-1">@(isEn ? "Responding to inquiries and complaints" : "الرد على الاستفسارات والشكاوى")</li>
+	<li class="p-1">@(isEn ? "Analyze site usage and learn more about our visitors" : "تحليل استخدام الموقع ومعرفة المزيد عن زوارنا")</li>
+	<li>@(isEn ? "Improve advertising and marketing" : "تحسين الإعلانات والتسويق")</li>
+	<li class="p-1">@(isEn ? "Compliance with local and international laws and regulations" : "الامتثال للقوانين واللوائح المحلية والدولية")</li>
+</ul>
+<p class="p-1 text-center h3">@(isEn ? "Protection of personal information" : "حماية المعلومات الشخصية")</p>
+<p class="p-1">@(isEn ? 
+	"We keep collected personal information strictly confidential and protect it from unauthorized access, use, disclosure, modification, or deletion. We use technical and administrative security measures to maintain the confidentiality and security of the personal information we hold. We also ensure that personal information is shared with third parties only for previously agreed-upon purposes and under appropriate circumstances."
+	:
+	"نحن نحتفظ بالمعلومات الشخصية التي تم جمعها بسرية تامة ونحميها منالوصول غير المصرح به أو الاستخدام أو الإفشاء أو التعديل أو الحذف. ونستخدم إجراءات أمنية تقنية وإدارية للحفاظ على سرية وأمان المعلومات الشخصية التي لدينا. كما نحرص على مشاركة المعلومات الشخصية مع الغير فقط للأغراض التي تم الاتفاق عليها مسبقًا وتحت الظروف المناسبة")
+</p>
+<p class="p-1">
+	@(isEn ?
+	"Accept the Privacy Policy"
+	:
+	"الموافقة على سياسة الخصوصية")
+</p>
+<p class="p-1">
+	@(isEn ?
+	"By using our website, you agree to our Privacy Policy, including its collection, use, and protection of personal information. If you do not agree to the terms and conditions outlined in the Privacy Policy, please refrain from using the website and providing any personal information."
+	: 
+	"باستخدام موقعنا، فإنك توافق على سياسة الخصوصية الخاصة بنا، وعلى ما يتضمنه من جمع واستخدام وحماية المعلومات الشخصية. وإذا كنت لا توافق على الشروطوالأحكام الموضحة في سياسة الخصوصية، فيرجى الامتناع عن استخدام الموقع وتقديم أي معلومات شخصية")
+</p>
+<p class="p-1 text-center h3">
+	@(isEn ?
+	"Privacy Policy Amendments"
+	:
+	"تعديلات سياسة الخصوصية")
+</p>							 
+<p class="p-1">
+	@(isEn ?
+	"We may update this Privacy Policy periodically without prior notice to visitors. Any changes will be posted on this page immediately after implementation. Visitors should check the Privacy Policy periodically for any updates or changes."
+	:
+	"يمكننا تحديث سياسة الخصوصية هذه بشكل دوري ودون إشعار مسبق للزوار، وسيتم نشر أي تغييرات على هذه الصفحة فور تنفيذها. ويجب على الزوار الاطلاع على سياسة الخصوصية بشكل دوري لمعرفة أي تحديثات أو تغييرات")
+</p>
+<p class="p-2">
+	<a class="btn btn-success" asp-controller="Home" asp-action="Contactus">
+	@(isEn ? "Contact us" : "الاتصال بنا")</a>
+</p>
+<p class="p-1">
+	@(isEn ?
+	"If you have any questions or concerns about our privacy policy, please contact us via email or the form on our website."
+	:
+	"إذا كان لديك أي أسئلة أو استفسارات حول سياسة الخصوصية الخاصة بنا، فيرجى الاتصال بنا عبر البريد الإلكتروني أو عن طريق النموذج الموجود على موقعنا")
+</p>
+<p class="p-1">@(isEn ? "Thank you for visiting our website, and we look forward to providing you with our services in the best possible way." : "شكرًا لزيارتك لموقعنا، ونحن نتطلع إلى توفير خدماتنا لك بأفضل شكل ممكن").</p>

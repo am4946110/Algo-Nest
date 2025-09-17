@@ -1,0 +1,80 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model IEnumerable<AlgoNest.Models.User>
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+}
+@{
+    ViewData["Title"] = isEn ? "User" : "المستخدم";
+}
+
+<h1 class="text-center">@(isEn ? "User" : "المستخدم")</h1>
+<p class="btn-group btn-group-sm">
+    <a class="btn btn-primary"  asp-action="Create">@(isEn ? "Create New" : "اضافه")</a>
+</p>
+<table class="table text-center table-hover">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Username): "اسم المستخدم")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Email): "البريد الاكترونى")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.ProfileImage) : "رفع الصوره")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.CreatedAt) : "تاريخ الانشاء")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.IsActive) : "نشط")
+            </th>
+            <th>@(isEn ? "Edit" : "تعديل")</th>
+            <th>@(isEn ? "Details" : "التفاصيل")</th>
+            <th>@(isEn ? "Delete" : "حذف")</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @if (item.ProfileImage != null && item.ProfileImage.Length > 0)
+                {
+                    string pdfBase64 = Convert.ToBase64String(item.ProfileImage);
+                    string pdfDataUri = $"data:application/pdf;base64,{pdfBase64}";
+                    <div class="form-group">    
+                        <img src="@pdfDataUri" class="img-thumbnail" width="80%" height="80px" style="border: none;" />
+                    </div>
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">@(isEn ? "Edit" : "تعديل")</a>
+            </td>
+            <td>
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@item.Id">@(isEn ? "Details" : "التفاصيل")</a>
+            </td>
+            <td>
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">@(isEn ? "Delete" : "حذف")</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

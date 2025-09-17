@@ -1,0 +1,57 @@
+﻿@using Microsoft.AspNetCore.Localization
+
+@model IEnumerable<ActivityLog>
+
+@{
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Activity Log" : "سجل النشاط";
+}
+
+<h1 class="text-center">@(isEn ? "Activity Log" : "سجل النشاط")</h1>
+
+
+<table class="table table-hover table-striped text-center">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.UserName) : "اسم المستخدم")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.IpAddress) : "عنوان IP")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.UrlAccessed) : "تم الوصول إلى عنوان URL")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Timestamp) : "الطابع الزمني")
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.IpAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UrlAccessed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Timestamp)
+            </td>
+           
+        </tr>
+}
+    </tbody>
+</table>

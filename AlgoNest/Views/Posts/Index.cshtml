@@ -1,0 +1,111 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model IEnumerable<AlgoNest.Models.Post>
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    ViewData["Title"] = isEn ? "Post" : "المنشور";
+}
+
+<h1 class="m-3 text-center">@( isEn ? "Post" : "المنشور")</h1>
+
+@functions {
+    public string TruncateHtml(string html, int maxLength)
+    {
+        if (string.IsNullOrWhiteSpace(html)) return "";
+
+        var plainText = System.Text.RegularExpressions.Regex.Replace(html, "<.*?>", string.Empty); // إزالة الوسوم
+        if (plainText.Length <= maxLength)
+            return plainText;
+
+        return plainText.Substring(0, maxLength) + "...";
+    }
+}
+
+<p class="btn-group btn-group-sm">
+    <a class="btn btn-primary" asp-action="Create">@(isEn ? "Create New" : "اضافه")</a>
+</p>
+<table class="table table-hover text-center">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Title) : "العنوان")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.TitleEn) : "العنوان بالغة الانجليزيه")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Content) : "المحتوى")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.ContentEn) : "المحتوى بالغه الانجليزيه")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.CoverImage) : "صورة المقاله")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Author) : "مؤلف")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.PublishedAt) : "تاريخ كتابة المقاله")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Category) : "فئة")
+            </th>
+            <th>@(isEn ? "Edit" : "تعديل")</th>
+            <th>@(isEn ? "Details" : "التفاصيل")</th>
+            <th>@(isEn ? "Delete" : "حذف")</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TitleEn)
+            </td>
+            <td>
+                @Html.Raw(TruncateHtml(item.Content, 150))
+            </td>
+            <td>
+                @Html.Raw(TruncateHtml(item.ContentEn, 150))
+            </td>
+            <td>
+                @if (item.CoverImage != null && item.CoverImage.Length > 0)
+                {
+                    string pdfBase64 = Convert.ToBase64String(item.CoverImage);
+                    string pdfDataUri = $"data:application/pdf;base64,{pdfBase64}";
+                    <div class="form-group">
+                        <img src="@pdfDataUri" width="100%" height="80px" style="border: none;" />
+                    </div>
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Author.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category.Name)
+            </td>
+            <td>
+                <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">@(isEn ? "Edit" : "تعديل")</a>
+            </td>
+             <td>
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@item.Id">@(isEn ? "Details" : "التفاصيل")</a>
+            </td>
+            <td>
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">@(isEn ? "Delete" : "حذف")</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

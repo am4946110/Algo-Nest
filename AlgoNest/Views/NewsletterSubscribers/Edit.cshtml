@@ -1,0 +1,54 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.NewsletterSubscriber
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Edit" : "تعديل";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Edit" : "تعديل")</h1>
+
+<h4 class="m-3 text-center">@(isEn ? "News letter Subscriber" : "مشترك في النشرة الإخبارية")</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SubscriberId" />
+            <div class="form-group m-3">
+                <label asp-for="Email" class="control-label">
+                    @(isEn? Html.DisplayNameFor(model => model.Email) : "البريد الاكترونى")
+                </label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group m-3">
+                <label asp-for="SubscribedAt" class="control-label">
+                    @(isEn? Html.DisplayNameFor(model => model.SubscribedAt) : "تاريخ مشترك فيه")
+                </label>
+                <input asp-for="SubscribedAt" class="form-control" />
+                <span asp-validation-for="SubscribedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check m-3">
+                <label class="form-check-label">
+                <input class="form-check-input" asp-for="IsConfirmed" /> @(isEn? Html.DisplayNameFor(model => model.IsConfirmed) : "تم التأكيد")
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="@(isEn ? "Save" : "حفظ")" class="btn btn-primary" />
+                <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

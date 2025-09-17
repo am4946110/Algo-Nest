@@ -1,0 +1,66 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model IEnumerable<MyUser>
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "User" : "المستخدم";
+}
+
+<h1 class="text-center">@( isEn ? "User" : "المستخدم")</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Register">@(isEn ? "Create New" : "اضافه")</a>
+    <a class="btn btn-primary" asp-controller="Device" asp-action="index">@(isEn ? "Device" : "جهاز")</a>
+    <a class="btn btn-primary" asp-controller="Device" asp-action="DeviceInfo">@(isEn ? "Device Info" : "معلومات الجهاز")</a>
+    <a class="btn btn-primary" asp-controller="Device" asp-action="ActivityLog">@(isEn ? "Activity Log" : "سجل النشاط")</a>
+
+</p>
+<table id="audienceTable" class="table table-hover table-striped text-center">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.UserName) : "اسم المستخدم")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Email) : "البريد الاكترونى")
+            </th>
+            <th>Edit</th>
+            <th>Delete</th>
+            <th>Password</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserName)
+                </td>
+                <td>
+                    <a class="btn btn-primary" href="mailto:@item.Email">@Html.DisplayFor(modelItem => item.Email)</a>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-email="@item.Email" asp-route-id="@item.usersId" class="btn btn-warning">@(isEn ? "Edit" : " تعديل")</a>
+                </td>
+                 <td>
+                    <a asp-action="Delete" asp-route-id="@item.usersId" class="btn btn-danger">@(isEn ? "Delete" : "حذف")</a>
+                </td>
+                <td>
+                    <a asp-action="EditPassword" asp-route-id="@item.usersId" class="btn btn-warning">@(isEn ? "Edit Password" : "تعديل كلمة المرور")</a>
+                </td>
+                <td>
+                    <a asp-action="Assign" asp-route-id="@item.usersId" class="btn btn-success">@(isEn ? "User Role Model" : "نموذج دور المستخدم")</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<ul id="pagination" class="pagination"></ul>

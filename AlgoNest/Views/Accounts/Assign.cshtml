@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model ViewModels.UserRoleModel
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Assign" : "تعيين";
+}
+
+<h1 class="text-center">@(isEn ? "Assign" : "تعيين")</h1>
+
+<h4 class="text-center text-warning">@(isEn ? "User Role Model" : "نموذج دور المستخدم")</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Assign">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="UserId" />
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label">   @(isEn? Html.DisplayNameFor(model => model.UserName) : "اسم المستخدم")</label>
+                <input asp-for="UserName" class="form-control" readonly />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RoleId" class="control-label">   @(isEn? Html.DisplayNameFor(model => model.RoleId) : "درجه")</label>
+                <select asp-for="RoleId" asp-items="ViewBag.RoleId" class="form-control"></select>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="@(isEn ? "Assign Role" : "تعيين الدور")" class="btn btn-primary" /> |
+                <a class="btn btn-outline-success" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

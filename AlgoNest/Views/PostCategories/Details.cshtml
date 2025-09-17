@@ -1,0 +1,39 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.PostCategory
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    ViewData["Title"] = isEn ? "Details" : "التفاصيل";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Details" : "التفاصيل")</h1>
+<h1 class="m-3 text-center">@( isEn ? "Post Category" : "فئة المنشور")</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Post) : "المنشور")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Post.PostId)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Category) : "فئه")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Category.CategoryId)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a lass="btn btn-secondary asp-action="Edit" asp-route-id="@ViewData["Id"]">@(isEn ? "Edit" : "تعديل")</a> |
+    <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+</div>

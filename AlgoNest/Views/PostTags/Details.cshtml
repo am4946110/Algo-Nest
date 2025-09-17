@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.PostTag
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Details" : "التفاصيل";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Details" : "التفاصيل")</h1>
+<h1 class="m-3 text-center">@(isEn ? "Post Tag" : "علامة المنشور")</h1>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Post) : "المنشور")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Post.Title)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Tag) : "علامة")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Tag.Name)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@ViewData["EncryptedId"]">@(isEn ? "Edit" : "تعديل")</a> |
+    <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+</div>

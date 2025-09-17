@@ -1,0 +1,51 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.PostCategory
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+
+    ViewData["Title"] = isEn ? "Edit" : "تعديل";
+}
+
+<h1 class="m-3 text-center">@(isEn ? "Edit" : "تعديل")</h1>
+
+<h1 class="m-3 text-center">@( isEn ? "Post Category" : "فئة المنشور")</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PostCategoryId" />
+            <div class="form-group m-3">
+                <label asp-for="PostId" class="control-label">
+                    @(isEn? Html.DisplayNameFor(model => model.Post) : "المنشور")
+                </label>
+                <select asp-for="PostId" class="form-control" asp-items="ViewBag.PostId"></select>
+                <span asp-validation-for="PostId" class="text-danger"></span>
+            </div>
+            <div class="form-group m-3">
+                <label asp-for="CategoryId" class="control-label">
+                    @(isEn? Html.DisplayNameFor(model => model.Category) : "فئه")
+                </label>
+                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group m-3">
+                <input type="submit" value="@(isEn ? "Save" : "حفظ")" class="btn btn-primary" />
+                <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

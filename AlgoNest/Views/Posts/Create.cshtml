@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.Post
+
+@{
+    var cultureFeature = Context.Features.Get<IRequestCultureFeature>();
+    var culture = cultureFeature?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = culture.StartsWith("ar");
+    var direction = isRtl ? "rtl" : "ltr";
+    var isEn = !isRtl;
+    ViewData["Title"] = isEn ? "Create New Post" : "إضافة منشور جديد";
+}
+
+<style>
+    .text-danger { color: #dc3545; font-size: 0.9rem; }
+    .form-wrapper { padding: 1.5rem; border: 1px solid #ccc; border-radius: 0.5rem; background: #f9f9f9; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .editor { min-height: 200px; }
+    .btn-group { display: flex; gap: 0.5rem; margin-top: 1rem; }
+</style>
+
+<div class="container" dir="@direction" lang="@culture">
+    <h1 class="text-center my-4">@(isEn ? "Create New Post" : "إضافة منشور جديد")</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post" enctype="multipart/form-data"  >
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="form-label fw-bold">
+                        @(isEn ? Html.DisplayNameFor(m => m.Title) : "عنوان المقال")
+                    </label>
+                    <input asp-for="Title" class="form-control" placeholder="أدخل عنوان المقال هنا" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="TitleEn" class="form-label fw-bold">
+                        @(isEn ? Html.DisplayNameFor(m => m.TitleEn) : "عنوان المقال بالإنجليزية")
+                    </label>
+                    <input asp-for="TitleEn" class="form-control" placeholder="Enter article title in English" />
+                    <span asp-validation-for="TitleEn" class="text-danger"></span>    
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="FormFile" class="form-label fw-bold">
+                        @(isEn? Html.DisplayNameFor(m => m.CoverImage) : "صورة الغلاف")
+                    </label>
+                    <input asp-for="FormFile" type="file" class="form-control" accept="image/*" />
+                    <span asp-validation-for="FormFile" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Content" class="form-label fw-bold">
+                        @(isEn? Html.DisplayNameFor(m => m.Content) : "محتوى المقال")
+                    </label>
+                    <div id="editor">
+                        <textarea asp-for="Content" class="form-control editor"></textarea>
+                    </div>
+                    <span asp-validation-for="Content" class="text-danger" id="ContentValidation"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="ContentEn" class="form-label fw-bold">
+                        @(isEn? Html.DisplayNameFor(m => m.ContentEn) : "محتوى المقال بالإنجليزية")
+                    </label>
+                    <div id="editor2">
+                        <textarea asp-for="ContentEn" class="form-control editor"></textarea>
+                    </div>
+                    <span asp-validation-for="ContentEn" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="AuthorId" class="form-label fw-bold">
+                        @(isEn ? Html.DisplayNameFor(m => m.Author) : "المؤلف")
+                    </label>
+                    <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.AuthorId"></select>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="PublishedAt" class="form-label fw-bold">
+                        @(isEn ? Html.DisplayNameFor(m => m.PublishedAt) : "تاريخ النشر")
+                    </label>
+                    <input asp-for="PublishedAt" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="PublishedAt" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="CategoryId" class="form-label fw-bold">
+                        @(isEn ? Html.DisplayNameFor(m => m.Category) : "الفئة")
+                    </label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">
+                        @(isEn ? "Publish" : "نشر المقال")
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        @(isEn ? "Back to List" : "رجوع")
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // التحقق من محتوى المحرر قبل الإرسال
+        function validateContent() {
+            const errorSpan = document.getElementById("ContentValidation");
+            if (!editor1.getData().trim()) {
+                errorSpan.textContent = "Content is required.";
+                return false;
+            }
+            errorSpan.textContent = "";
+            return true;
+        }
+
+        let editor1, editor2;
+
+        // تهيئة المحرر الأول (المحتوى بالعربية أو الافتراضي)
+        ClassicEditor
+            .create(document.querySelector('#Content'))
+            .then(editor => {
+                editor1 = editor;
+            })
+            .catch(error => console.error(error));
+
+        // تهيئة المحرر الثاني (المحتوى بالإنجليزية)
+        ClassicEditor
+            .create(document.querySelector('#ContentEn'))
+            .then(editor => {
+                editor2 = editor;
+            })
+            .catch(error => console.error(error));
+
+        // عند الإرسال، تحديث قيمة textarea من المحرر
+        document.querySelector('form').addEventListener('submit', function (e) {
+            // تحقق من المحتوى قبل الإرسال
+            if (!validateContent()) {
+                e.preventDefault(); // منع الإرسال لو المحتوى فاضي
+                return;
+            }
+
+            document.querySelector('#Content').value = editor1.getData();
+            document.querySelector('#ContentEn').value = editor2.getData();
+        });
+    </script>
+
+
+}

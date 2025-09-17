@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Localization
+
+@model IEnumerable<DeviceInfo>
+
+@{
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Device Info" : "معلومات الجهاز";
+}
+
+<h1 class="text-center">@(isEn ? "Device Info" : "معلومات الجهاز")</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.IPAddress) : "عنوان IP")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.HostName) : "اسم المضيف")
+            </th>
+            <th>
+                @(isEn? Html.DisplayNameFor(model => model.Status) : "حالة")
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IPAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HostName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

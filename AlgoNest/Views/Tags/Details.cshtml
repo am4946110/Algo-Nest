@@ -1,0 +1,38 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.Tag
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+}
+@{
+    ViewData["Title"] = isEn ? "Details" : "التفاصيل";
+}
+<h1 class="text-center">@(isEn ? "Details" : "التفاصيل")</h1>
+
+<div>
+    <h4>Tag</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Name) : "الكلمة المفتاحيه ")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @(isEn? Html.DisplayNameFor(model => model.Slug) : "لمحركات البحث ")
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Slug)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@ViewData["EncryptedId"]">@(isEn ? "Edit" : "تعديل")</a> |
+    <a class="btn btn-primary" asp-action="Index">@(isEn ? "Back to List" : "رجوع الى الصفحه السابقه")</a>
+</div>

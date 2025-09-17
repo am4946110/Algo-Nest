@@ -1,0 +1,244 @@
+﻿@using System.Globalization
+@using AlgoNest.Resources
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Localization
+@inject SignInManager<MyUser> SignInManager
+@inject UserManager<MyUser> UserManager
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Algo Nest</title>
+    <meta name="author" content="Algo Nest" />
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="monetag" content="8c4061c77024676eb4f5f03d13b354d4">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="WuFCe9cfTBUzXQXu7sumH42ph0kyUtfteyxlwPDU5N8" />
+    <meta name="description" content="@(isEn ? "The Algo Nest blog features the latest tech news, programming tutorials, and smart device reviews. Your comprehensive guide to digital transformation." : "مدونة Algo Nest تقدم أحدث أخبار التقنية، دروس برمجة، ومراجعات الأجهزة الذكية. دليلك الشامل للتطور الرقمي.")" />
+    <meta name="keywords" content="@(isEn ? "Tech News - Programming for Beginners - Website Development - Tech Reviews - Artificial Intelligence - Programming Lessons" : "أخبار التقنية – برمجة للمبتدئين – تطوير المواقع – مراجعات تقنية – الذكاء الاصطناعي – دروس برمجة")" />
+    <link rel="icon" href="~/img/AA.ico" type="image/x-icon" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AlgoNest.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
+    <script src="~/js/JavaScript.js" defer asp-append-version="true"></script>
+     <script src="https://cdn.ckeditor.com/ckeditor5/36.0.0/classic/ckeditor.js"></script>
+    <script type="importmap" defer></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
+</head>
+<body class="@(isRtl ? "rtl" : "ltr")">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark shadow-lg fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-uppercase" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/img/Aloeg.webp" style="width:40px;" alt="Algo Nest" asp-append-version="true" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" data-translate="home" asp-action="Index">
+                                @(isEn ? "Home" : "الرئيسية")
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Administrators"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                    @(isEn ? "Admin" : "مسؤول")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-dark shadow">
+                                    <li><a class="dropdown-item" asp-controller="Reactions" asp-action="Index">@(isEn ? "Reactions" : "التفاعل")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Tags" asp-action="Index">@(isEn ? "Tags" : "العلامات")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Users" asp-action="Index">@(isEn ? "Users" : "المستخدم")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="PostTags" asp-action="Index">@(isEn ? "PostTags" : "علامات المنشور")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Posts" asp-action="Index">@(isEn ? "Posts" : "المقالات")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="PostCategories" asp-action="Index">@(isEn ? "Post Categories" : "فئات المنشورات")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="NewsletterSubscribers" asp-action="Index">@(isEn ? "Newsletter Subscribers" : "مشتركي النشرة")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="ContactMessages" asp-action="Index">@(isEn ? "Contact Messages" : "رسائل الاتصال")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Comments" asp-action="Index">@(isEn ? "Comments" : "التعليقات")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Categories" asp-action="Index">@(isEn ? "Categories" : "الفئات")</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <div class="dropdown me-3">
+                        <form method="post" asp-controller="Home" asp-action="SetLanguage" class="d-inline">
+                            <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                            <select id="culture" name="culture" class="form-select form-select-sm bg-dark text-white border-0"
+                                    onchange="this.form.submit()">
+                                <option value="en" selected="@isEn">English</option>
+                                <option value="ar" selected="@isRtl">العربية</option>
+                            </select>
+                        </form>
+                    </div>
+                    <text>&nbsp;</text>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        var user = await UserManager.GetUserAsync(User);
+                        var imagePath = user?.ImagePath;
+
+                        <div class="dropdown me-3">
+                            <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
+                                @if (imagePath != null && imagePath.Length > 0)
+                                {
+                                    var base64Image = Convert.ToBase64String(imagePath);
+                                    <img src="data:image/jpeg;base64,@base64Image" class="rounded-pill border border-light" style="width:40px;" alt="User" />
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-user-circle fa-2x text-white"></i>
+                                }
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow">
+                                <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Profile">@(isEn ? "Profile" : "الصفحة الشخصية")</a></li>
+                                @if (User.IsInRole("Administrators"))
+                                {
+                                    <li><a class="dropdown-item" asp-controller="ManageRoles" asp-action="Index">@(isEn ? "Role Management" : "إدارة الأدوار")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Index">@(isEn ? "Accounts Management" : "إدارة الحسابات")</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="VisitStats">@(isEn ? "Visit Stats" : "إحصائيات الزيارة")</a></li>
+                                }
+                            </ul>
+                        </div>
+
+                        <a class="btn btn-light" asp-controller="Accounts" asp-action="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i> @(isEn ? "Log out" : "تسجيل خروج")
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-success me-2" asp-controller="Accounts" asp-action="Login">
+                            <i class="fa-solid fa-sign-in-alt"></i> @(isEn ? "Log in" : "الدخول")
+                        </a>
+                        <text>&nbsp;</text>
+                        <a class="btn btn-primary" asp-controller="Accounts" asp-action="Register">
+                            <i class="fa-solid fa-user-plus"></i> @(isEn ? "Register" : "تسجيل")
+                        </a>
+                    }
+                </div>
+            </div>
+        </nav>
+
+    </header>
+    <br />
+    <div class="container mt-5 pt-5" dir="@dir" lang="@lang">
+        <main role="main" class="pb-3">
+            @RenderBody()
+         
+        </main>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <footer class="footer-custom mt-4 bg-dark fixed-bottom text-center shadow-sm text-white">
+        <div class="row justify-content-center text-start text-sm-center">
+            <div class="col-6 col-sm-3 mb-2">
+                <h6 class="fw-bold text-light">@(isEn ? "Follow Us" : "تابعنا")</h6>
+                <ul class="list-unstyled m-0">
+                    <li><a href="https://www.facebook.com/amr.maher.471843" class="text-light btn footer-link"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/in/amr-maher-888294236/" class="text-light btn footer-link"><i class="fa-brands fa-linkedin"></i> Linkedin</a></li>
+                    <li><a href="https://www.youtube.com/channel/UCZKIU6a-Zc8VUFOU2bSzXVQd" class="text-light btn footer-link"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-sm-3 mb-2">
+                <h6 class="fw-bold text-light">@(isEn ? "Links" : "الروابط")</h6>
+                <ul class="list-unstyled m-0">
+                    <li><a class="text-light btn footer-link" asp-controller="Home" asp-action="Contactus"><i class="fa-solid fa-phone"></i> @(isEn ? " Contact us" : " اتصل بنا")</a></li>
+                    <li><a class="text-light btn footer-link" asp-controller="Home" asp-action="Whoweare"><i class="fa-solid fa-circle-user"></i> @(isEn ? " Who we are" : " من نحن")</a></li>
+                    <li><a class="text-light btn footer-link" asp-controller="Home" asp-action="privacypolicy"><i class="fa-solid fa-shield-halved"></i> @(isEn ? " Privacy Policy" : " سياسة الخصوصية")</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-sm-2 mb-2">
+                <h6 class="fw-bold text-light">@(isEn ? "Main" : "القائمة")</h6>
+                <a class="text-light btn footer-link d-block mb-2" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-house"></i> @(isEn ? " Home" : " الرئيسية")
+                </a>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    var user = await UserManager.GetUserAsync(User);
+                    var imagePath = user?.ImagePath;
+
+                    <div class="dropdown d-inline-block">
+                        <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
+                            @if (imagePath != null && imagePath.Length > 0)
+                            {
+                                var base64Image = Convert.ToBase64String(imagePath);
+                                <img src="data:image/jpeg;base64,@base64Image" class="rounded-pill border border-light" style="width:40px;" alt="User" />
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-user-circle fa-2x text-white"></i>
+                            }
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow">
+                            <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Profile">@(isEn ? "Profile" : "الصفحة الشخصية")</a></li>
+                            @if (User.IsInRole("Administrators"))
+                            {
+                                <li><a class="dropdown-item" asp-controller="ManageRoles" asp-action="Index">@(isEn ? "Role Management" : "إدارة الأدوار")</a></li>
+                                <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Index">@(isEn ? "Accounts Management" : "إدارة الحسابات")</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="VisitStats">@(isEn ? "Visit Stats" : "إحصائيات الزيارة")</a></li>
+                            }
+                        </ul>
+                    </div>
+
+                    <a class="btn btn-light ms-2" asp-controller="Accounts" asp-action="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> @(isEn ? "Log out" : "تسجيل خروج")
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-success me-2" asp-controller="Accounts" asp-action="Login">
+                        <i class="fa-solid fa-sign-in-alt"></i> @(isEn ? "Log in" : "الدخول")
+                    </a>
+                    <a class="btn btn-primary" asp-controller="Accounts" asp-action="Register">
+                        <i class="fa-solid fa-user-plus"></i> @(isEn ? "Register" : "تسجيل")
+                    </a>
+                }
+            </div>
+            <div class="col-6 col-sm-2 mb-2">
+                <h6 class="fw-bold text-light">@(isEn ? "Subscriber" : "مشترك")</h6>
+                @await Html.PartialAsync("Subscribers", new AlgoNest.Models.NewsletterSubscriber())
+            </div>
+            <div class="col-6 col-sm-2 mb-2 text-center">
+                <h6 class="fw-bold text-light">@(isEn ? "Logo" : "الشعار")</h6>
+                <img src="~/img/Aloeg.webp" alt="Algo Nest" class="img-fluid mb-2" asp-append-version="true" />
+                <p class="p-2 text-light m-2 small">&copy; @currentYear - Algo Nest</p>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js" defer></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="~/js/site.js" defer asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

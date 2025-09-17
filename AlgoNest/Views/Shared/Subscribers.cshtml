@@ -1,0 +1,37 @@
+﻿@using Microsoft.AspNetCore.Localization
+@model AlgoNest.Models.NewsletterSubscriber
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+}
+<!-- ملف Partial: Subscribers.cshtml -->
+<form asp-action="Subscribers" class="footer-subscriber-form d-flex flex-column align-items-center">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <div class="p-2">
+        <input asp-for="Email" class="form-control form-control-sm text-center"
+               placeholder="@(isEn ? "Enter your email" : "ادخل بريدك الالكتروني")" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <input asp-for="SubscribedAt" type="hidden" />
+    <div class="form-check p-2 small">
+        <input class="form-check-input" asp-for="IsConfirmed" id="confirmCheck" />
+        <label class="form-check-label" for="confirmCheck">
+            @(isEn ? "Confirmed" : "تم التأكيد")
+        </label>
+    </div>
+    <button type="submit" class="btn btn-sm btn-primary rounded-pill">
+        <i class="fa-solid fa-paper-plane"></i> @(isEn ? "Subscribe" : "اشتراك")
+    </button>
+</form>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

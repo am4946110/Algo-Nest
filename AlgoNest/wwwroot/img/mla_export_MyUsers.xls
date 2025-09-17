@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+xmlns:html="http://www.w3.org/TR/REC-html40"
+xmlns:x2="http://schemas.microsoft.com/office/excel/2003/xml">
+<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+<Author>myLittleAdmin</Author>
+</DocumentProperties>
+<Styles>
+ <Style ss:ID="Default" ss:Name="Normal">
+ <Alignment ss:Vertical="Bottom"/>
+ <Borders/>
+ <Font/>
+ <Interior/>
+ <NumberFormat/>
+ <Protection/>
+ </Style>
+ <Style ss:ID="BoldColumn">
+ <Font x:Family="Swiss" ss:Bold="1"/>
+ </Style>
+ <Style     ss:ID="StringLiteral">
+ <NumberFormat ss:Format="@"/>
+ </Style>
+ <Style ss:ID="Decimal">
+ <NumberFormat ss:Format="0.0000"/>
+ </Style>
+ <Style ss:ID="Integer">
+ <NumberFormat ss:Format="0"/>
+ </Style>
+ <Style ss:ID="DateLiteral">
+ <NumberFormat ss:Format="mm/dd/yyyy;@"/>
+ </Style>
+ </Styles>
+ <Worksheet ss:Name="Sheet1"><Table><Row><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">Id</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">Country</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">BirthDate</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">ImagePath</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">UserName</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">NormalizedUserName</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">Email</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">NormalizedEmail</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">EmailConfirmed</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">PasswordHash</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">SecurityStamp</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">ConcurrencyStamp</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">PhoneNumber</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">PhoneNumberConfirmed</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">TwoFactorEnabled</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">LockoutEnd</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">LockoutEnabled</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AccessFailedCount</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">CurrentDeviceId</Data></Cell></Row></Table> </Worksheet></Workbook>

@@ -1,0 +1,69 @@
+﻿@using Microsoft.AspNetCore.Localization
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isRtl = currentCulture.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = currentCulture;
+    var isEn = !isRtl;
+    var currentYear = DateTime.Now.Year;
+    ViewData["Title"] = isEn ? "Who we are" : "من نحن";
+}
+
+<h1 class="text-center p-2 mb-1">@(isEn ? "Who we are" : "من نحن")</h1>
+ 
+<p class="p-3 mb-2">
+    @(isEn ?
+    "We are a team of experts and specialists in the technology field, working together to provide the best solutions and services to our clients. We always strive for the highest levels of quality and efficiency in everything we offer, and we are committed to meeting our clients' needs and providing solutions that align with their goals and requirements."
+    :
+    " نحن فريق من الخبراء والمتخصصين في  المجالات التكنولوجيا ، نعمل معًا لتقديم أفضل الحلول والخدمات لعملائنا. نحن نسعى دائمًا لتحقيق أعلى مستويات الجودة والكفاءة في كل ما نقدمه، ونحن ملتزمون بتلبية احتياجات عملائنا وتوفير الحلول التي تتناسب مع أهدافهم ومتطلباتهم.")
+</p>
+<p class="p-2 mb-2">
+    @(isEn ?
+        "Our diverse expertise includes website and app design and development, search engine optimization and digital marketing, project management and data analysis."
+    :
+    "تتضمن خبراتنا المتنوعة تصميم وتطوير المواقع والتطبيقات، وتحسين محركات البحث والتسويق الرقمي، وإدارة المشاريع وتحليل البيانات")
+</p>
+<p class="p-2 mb-2">
+    @(isEn ?
+     "We believe in the importance of innovation and continuous improvement, and we are constantly working to improve and develop our services and products, expanding our scope to meet market needs and customer expectations. We look forward to serving you and helping you achieve your goals and succeed in your various fields."
+    :
+    "نحن نؤمن بأهمية الابتكار والتطور المستمر، ونعمل باستمرار على تحسين وتطوير خدماتنا ومنتجاتنا، وتوسيع نطاق عملنا لتلبية احتياجات السوق وتوقعات العملاء. ونحن نتطلع إلى خدمتكم ومساعدتكم في تحقيق أهدافكم ونجاحكم في مجالاتكم المختلفة.")
+</p>
+<p class="p-2 h3 mb-2">
+    @(isEn ?
+     "We offer a variety of services in various fields, including:"
+    :
+    "نحن نقدم مجموعة متنوعة من الخدمات في مختلف المجالات، وهي:")
+</p>
+<ul>
+    <li class="p-1">@(isEn ?         
+        "Website and App Design and Development: We design and develop websites, mobile apps, and other digital solutions, using the latest technologies and tools available."
+        :
+        " تصميم وتطوير المواقع والتطبيقات: نقوم بتصميم وتطوير مواقع الويب والتطبيقات الجوالة والحلول الرقمية الأخرى، باستخدام أحدث التقنيات والأدوات المتاحة.")
+    </li>
+    <li class="p-1">
+        @(isEn ?
+        "Search Engine Optimization and Digital Marketing: We offer search engine optimization (SEO), online advertising (PPC), social media marketing, and comprehensive digital marketing services."
+        :
+        "تحسين محركات البحث والتسويق الرقمي: نقدم خدمات تحسين محركات البحث (SEO) والإعلانات على الإنترنت (PPC) والتسويق عبر وسائل التواصل الاجتماعي والتسويق الإلكتروني الشامل")
+    </li>
+    <li class="p-1">
+        @(isEn ?
+        "Project Management and Data Analysis: We manage projects from the ground up and analyze data to improve performance and make faster decisions."
+        : 
+        "إدارة المشاريع وتحليل البيانات: نقوم بإدارة المشاريع بشكل كامل وتحليل البيانات لتحسين الأداء واتخاذ القرارات الأسرع.")
+    </li>
+    <li class="p-1">
+        @(isEn ?
+        "Strategic Consulting and Solutions: We provide strategic consulting and solutions to companies and organizations in various fields, including digital strategy, business management, performance improvement, and product development."
+        :
+        "الاستشارات والحلول الاستراتيجية: نقدم الاستشارات والحلول الاستراتيجية للشركات والمؤسسات في مجالات مختلفة، بما في ذلك الاستراتيجية الرقمية وإدارة الأعمال وتحسين الأداء وتطوير المنتجات.")
+    </li>
+</ul>
+<p class="p-2 mb-2">
+    @(isEn ?
+     "We work with our clients to provide customized solutions to meet their specific needs, and we always strive to provide the best services and solutions that meet their expectations and help them achieve their goals."
+    :
+    "نحن نعمل مع عملائنا لتوفير الحلول المخصصة لتلبية احتياجاتهم المحددة، ونسعى دائمًا لتقديم أفضل الخدمات والحلول التي تلبي توقعاتهم وتساعدهم على تحقيق أهدافهم.")
+</p>
